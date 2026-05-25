@@ -115,7 +115,7 @@ You'll need **free-tier accounts** for these (no credit card required for any of
 |---|---|---|
 | **MongoDB Atlas** | Database | https://www.mongodb.com/cloud/atlas/register |
 | **Upstash Redis** | Queue + cache + pub/sub | https://console.upstash.com |
-| **xAI (Grok)** | LLM | https://console.x.ai |
+| **Google Gemini** | LLM | https://aistudio.google.com/ |
 | **Vercel** | Frontend deploy | https://vercel.com |
 | **Render** | Backend deploy | https://render.com |
 
