@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    /* Figma background: linear-gradient(#EEEEEE → #DADADA) */
+    background: linear-gradient(180deg, #EEEEEE 0%, #DADADA 100%);
+    background-attachment: fixed;
+    color: #303030;
+    font-family: var(--font-bricolage), system-ui, sans-serif;
+    letter-spacing: -0.04em;
+    min-height: 100vh;
+  }
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] { -moz-appearance: textfield; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #DADADA; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #A9A9A9; }
+}
+
+@layer components {
+  /* Pill input — the signature Figma input shape */
+  .input-pill {
+    @apply w-full bg-white border-[1.25px] border-surface-off3 rounded-pill
+           px-4 py-[11px] text-[16px] text-ink-900 placeholder:text-ink-400
+           tracking-figma font-medium
+           focus:outline-none focus:border-ink-900
+           transition-colors h-[44px];
+  }
+  /* Dark primary CTA — "Next →" style */
+  .btn-primary {
+    @apply bg-btn-dark text-white px-6 py-3 rounded-pill48
+           text-[16px] font-medium tracking-figma
+           inline-flex items-center justify-center gap-1
+           hover:bg-black transition-colors
+           disabled:opacity-50 disabled:cursor-not-allowed;
+    border: 1.5px solid rgba(255, 255, 255, 0.5);
+  }
+  /* White secondary CTA — "← Previous" / "Browse Files" */
+  .btn-secondary {
+    @apply bg-white text-ink-900 px-6 py-3 rounded-pill48
+           text-[16px] font-medium tracking-figma
+           inline-flex items-center justify-center gap-1
+           hover:bg-surface-off1 transition-colors
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  /* Small white pill button (Browse Files in upload zone) */
+  .btn-pill-sm {
+    @apply bg-surface-off1 text-ink-900 px-6 py-2 rounded-pill48
+           text-[14px] font-medium tracking-figma
+           inline-flex items-center justify-center gap-1
+           hover:bg-surface-off2 transition-colors;
+  }
+  /* Sidebar nav item */
+  .nav-item {
+    @apply flex gap-2 items-center px-3 py-2 rounded-lg w-full
+           text-[16px] font-normal text-ink-700/80 tracking-figma
+           hover:bg-surface-off1 transition-colors;
+  }
+  .nav-item-active {
+    @apply text-ink-900 font-medium bg-surface-off1;
+  }
+  /* Heading & body */
+  .h-bold-20 { @apply text-[20px] font-bold text-ink-900 tracking-figma leading-[1.4]; }
+  .h-bold-16 { @apply text-[16px] font-bold text-ink-900 tracking-figma leading-[1.4]; }
+  .text-p3   { @apply text-[16px] font-normal text-ink-700 tracking-figma leading-[1.4]; }
+  .text-p4   { @apply text-[14px] font-normal text-ink-700 tracking-figma leading-[1.4]; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 86, 35, 0.15) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+}
