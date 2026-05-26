@@ -2,7 +2,7 @@
 
 A full-stack web application for teachers to create AI-generated question papers. Built for the VedaAI Full Stack Engineering hiring assignment.
 
-> **Stack:** Next.js 14 (App Router) · TypeScript · Zustand · Tailwind · Bricolage Grotesque · Node.js · Express · MongoDB · Redis · BullMQ · Socket.io · Grok (xAI) LLM
+> **Stack:** Next.js 14 (App Router) · TypeScript · Zustand · Tailwind · Bricolage Grotesque · Node.js · Express · MongoDB · Redis · BullMQ · Socket.io · Gemini 2.5-latest LLM
 
 > **Design tokens pulled directly from the VedaAI Figma file** (`#FF5623` brand, `#303030` text, `#181818` CTA, pill-radius inputs, floating-card sidebar) using the Figma MCP connector — see `frontend/tailwind.config.ts`.
 
@@ -53,7 +53,7 @@ A full-stack web application for teachers to create AI-generated question papers
 2. `POST /api/assignments` → Mongo record created → BullMQ job enqueued in Redis → Mongo doc cached.
 3. **Worker** picks up the job:
    - Marks assignment as `processing`.
-   - Builds a structured prompt and calls the Grok API.
+   - Builds a structured prompt and calls the Gemini API.
    - Parses the JSON response (strips markdown fences, validates, normalizes difficulty values).
    - **Never renders raw LLM text** — always parses into the typed `QuestionPaper` schema first.
    - Publishes progress events to Redis pub/sub at each step (15% → 35% → 75% → 92% → 100%).
@@ -200,9 +200,9 @@ Visit http://localhost:3000 → you should land on the Assignments empty state.
 4. Add environment variables (Settings → Environment):
    - `MONGODB_URI` — your Atlas URI
    - `REDIS_URL` — your Upstash URL
-   - `LLM_API_KEY` — your Grok key
+   - `LLM_API_KEY` — your Gemini key
    - `LLM_BASE_URL` — `https://api.x.ai/v1`
-   - `LLM_MODEL` — `grok-2-latest`
+   - `LLM_MODEL` — `gemini-2.5-latest`
    - `FRONTEND_URL` — your Vercel URL (set after deploying frontend)
    - `NODE_ENV` — `production`
 5. Deploy.
@@ -332,4 +332,4 @@ Native `<input type="number">` allows free-typing of negative/zero/decimal value
 
 ## License & Author
 
-Built by Swasti for the VedaAI Full Stack Engineering hiring round. May 2026.
+Built by Harsh for the VedaAI Full Stack Engineering hiring round. May 2026.
